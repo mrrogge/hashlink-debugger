@@ -561,15 +561,20 @@ class HLAdapter extends DebugSession {
 		varsValues = new Map();
 	}
 
-	function getLocalFiles( file : String ) {
+	function getLocalFiles(file:String) {
 		file = file.split("\\").join("/");
 		var filePath = file.toLowerCase();
 		var matches = [];
-		if( StringTools.startsWith(filePath, workspaceDirectory.toLowerCase()) )
-			matches.push(file.substr(workspaceDirectory.length));
-		for( c in classPath )
-			if( StringTools.startsWith(filePath, c.toLowerCase()) )
-				matches.push(file.substr(c.length));
+		if (StringTools.startsWith(filePath, workspaceDirectory.toLowerCase())) {
+			for (c in classPath) {
+				if (c == "") {
+					continue;
+				}
+				if (StringTools.startsWith(filePath, workspaceDirectory.toLowerCase() + c)) {
+					matches.push(file.substr(workspaceDirectory.length + c.length));
+				}
+			}
+		}
 		return matches;
 	}
 
