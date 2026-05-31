@@ -1,0 +1,4 @@
+# @install: lix --silent download "git:https://github.com/HaxeFoundation/hscript.git#dbe1b4908a71f186a07a706d18c23fb5fea9d51e" into hscript/2.7.0/git/dbe1b4908a71f186a07a706d18c23fb5fea9d51e
+-cp ${HAXE_LIBCACHE}/hscript/2.7.0/git/dbe1b4908a71f186a07a706d18c23fb5fea9d51e/
+-D hscript=2.7.0
+--macro keep('IntIterator')
